@@ -154,19 +154,78 @@ try {
     Console.WriteLine(ex.Message);
 } catch (Exception ex) { Console.WriteLine(ex.Message); }
 */
+// Полностью сделанное Задание 1 (Я надеюсь, что вы больше не будете
+// давать такие длинные задачи)
+/*
 try {
     while (true) {
-        Console.Write("Введите первое число: ");
-        double num1 = Convert.ToInt32(Console.ReadLine());
+        Console.Write("Введите первое число или exit: ");
+        string num = Console.ReadLine().ToLower();
+        if (num == "exit")
+            break;
+        int num1 = Convert.ToInt32(num);
         Console.Write("Введите второе число: ");
-        double num2 = Convert.ToInt32(Console.ReadLine());
+        int num2 = Convert.ToInt32(Console.ReadLine());
         Console.Write("Введите знак опреации (*, /, -, +, ^): ");
         string? znak = Console.ReadLine();
         double res = 0;
-        
+        switch (znak)
+        {
+            case "+":
+                res = Plus(num1, num2);
+                Console.WriteLine($"Результат: {num1} + {num2} = {res}");
+                break;
+            case "-":
+                res = Minus(num1, num2);
+                Console.WriteLine($"Результат: {num1} - {num2} = {res}");
+                break;
+            case "*":
+                res = Ymnojenie(num1, num2);
+                Console.WriteLine($"Результат: {num1} * {num2} = {res}");
+                break;
+            case "/":
+                res = Delenie(num1, num2);
+                Console.WriteLine($"Результат: {num1} / {num2} = {res}");
+                break;
+            case "^":
+                res = Stepen(num1, num2);
+                Console.WriteLine($"Результат: {num1} ^ {num2} = {res}");
+                break;
+            default:
+                Console.WriteLine("Неизвестная операция");
+                break;
+        }
     }
 } catch (FormatException ex) {
     Console.WriteLine(ex.Message);
 } catch (DivideByZeroException ex) {
     Console.WriteLine(ex.Message);
 } catch (Exception ex) { Console.WriteLine(ex.Message); }
+static int Plus(int a, int b){return a + b;}
+
+static int Minus(int a, int b){return a - b;}
+
+static int Ymnojenie(int a, int b){return a * b;}
+
+static int Delenie(int a, int b){return a / b;}
+
+static double Stepen(int a, int b) { return Math.Pow(a, b); }
+*/
+
+//Заданеи 3
+/*
+Console.Write("Введите первое число: ");
+int num1 = Convert.ToInt32(Console.ReadLine());
+
+int num2;
+do
+{
+    Console.Write("Введите второе число: ");
+    num2 = Convert.ToInt32(Console.ReadLine());
+    if (num2 == 0)
+    {
+        Console.Write("Дельна 0 нельзя. Повтори: ");
+    }
+}while (num2==0);
+Console.WriteLine($"{num1} / {num2} = {num1/num2}");
+*/
